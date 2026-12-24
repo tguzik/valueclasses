@@ -280,6 +280,10 @@
           <artifactId>versions-maven-plugin</artifactId>
           <version>2.26.0</version>
           <configuration>
+            <allowPreReleases>false</allowPreReleases>
+            <allowSnapshots>false</allowSnapshots>
+            <minimumReleaseAge>7</minimumReleaseAge>
+
             <!-- When scanning for upgrades ignore pre-release artifacts -->
             <ignoredVersions>.*-M.*,.*-alpha.*,.*-rc.*,.*-b.*</ignoredVersions>
           </configuration>
