@@ -30,9 +30,29 @@
   ];
 
   git-hooks.hooks = {
-    actionlint.enable = true;
-    deadnix.enable = true;
+    # Basics
     gitlint.enable = true;
+    no-commit-to-branch.enable = true;
+    trim-trailing-whitespace.enable = true;
+
+    # Avoid unintentional leeks (is it overkill? sure. do we trim the list? heck no.)
+    detect-aws-credentials.enable = true;
+    detect-private-keys.enable = true;
+    gitleaks.enable = true;
+    ripsecrets.enable = true;
+    trufflehog.enable = true;
+
+    # Keep nix files nice and tidy
+    deadnix.enable = true;
+    nixfmt.enable = true;
+    shellcheck.enable = true;
+    statix.enable = true;
+
+    # Keep Github Actions nice and tidy
+    actionlint.enable = true;
+    zizmor.enable = true;
+
+    # Additional formatters
     markdownlint = {
       enable = true;
       settings.configuration = {
@@ -43,11 +63,6 @@
         MD034 = false;
       };
     };
-    nixfmt.enable = true;
-    no-commit-to-branch.enable = true;
-    statix.enable = true;
-    shellcheck.enable = true;
-    trufflehog.enable = true;
     yamllint = {
       enable = true;
       settings.configuration = ''
@@ -57,7 +72,6 @@
             max: 180
       '';
     };
-    zizmor.enable = true;
   };
 
   enterShell = ''
