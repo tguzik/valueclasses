@@ -3,7 +3,7 @@
 inputs:
   nixpkgs:
     # Pinning to specific commit is done through lockfile, which is why this line can contain just the tag name
-    url: github:nixos/nixpkgs?ref=nixos-26.05
+    url: github:nixos/nixpkgs?ref=nixos-26.11
   git-hooks:
     # Pinning to specific commit is done through lockfile, which is why this line can contain just the branch name
     url: github:cachix/git-hooks.nix
