@@ -47,7 +47,8 @@
 
     <!-- Unit tests, static analysis and friends -->
     <plugin-settings.directory>${project.basedir}/.mvn/plugins</plugin-settings.directory>
-    <linters.errorprone.version>2.42.0</linters.errorprone.version>
+    <error-prone.version>2.42.0</error-prone.version> <!-- the last version to support JDK17 -->
+    <pmd.version>7.30.0</pmd.version>
   </properties>
 
   <developers>
@@ -234,7 +235,17 @@
       <dependency>
         <groupId>com.google.errorprone</groupId>
         <artifactId>error_prone_core</artifactId>
-        <version>${linters.errorprone.version}</version>
+        <version>${error-prone.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>net.sourceforge.pmd</groupId>
+        <artifactId>pmd-core</artifactId>
+        <version>${pmd.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>net.sourceforge.pmd</groupId>
+        <artifactId>pmd-java</artifactId>
+        <version>${pmd.version}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -324,7 +335,7 @@
               <path>
                 <groupId>com.google.errorprone</groupId>
                 <artifactId>error_prone_core</artifactId>
-                <version>${linters.errorprone.version}</version>
+                <version>${error-prone.version}</version>
               </path>
             </annotationProcessorPaths>
           </configuration>
@@ -383,6 +394,18 @@
               <ruleset>${project.basedir}/.mvn/plugins/pmd.xml</ruleset>
             </rulesets>
           </configuration>
+          <dependencies>
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-core</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-java</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+          </dependencies>
         </plugin>
 
         <!-- Release support -->
