@@ -34,7 +34,13 @@ jobs:
         run: nix-instantiate --eval -E '(import <nixpkgs> {}).lib.version'
 
       - name: Install DevEnv
-        run: nix profile add nixpkgs#devenv
+        run: |
+          echo "::group::List active flake registries"
+          nix registry list
+          echo "::endgroup::"
+          echo "::group::Install DevEnv from selected flake"
+          nix profile add flake:nixpkgs/nixos-26.11#devenv
+          echo "::endgroup::"
 
       - name: Run devenv test
         run: devenv test
