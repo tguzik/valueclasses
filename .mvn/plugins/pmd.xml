@@ -12,6 +12,7 @@
 
   <rule ref="category/java/codestyle.xml">
     <exclude name="AtLeastOneConstructor" />
+    <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock" />
     <exclude name="LongVariable" />
     <exclude name="OnlyOneReturn" />
   </rule>
