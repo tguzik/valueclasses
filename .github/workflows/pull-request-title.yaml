@@ -37,7 +37,7 @@ jobs:
             refactor
             style
             test
-            deps
+            deps?
             build
             ci
             chore
@@ -47,7 +47,7 @@ jobs:
           # These are regex patterns auto-wrapped in `^ $`.
           requireScope: false
           scopes: |
-            [a-zA-Z0-9_-]
+            [a-zA-Z0-9_-]+
           ignoreLabels: |
             bot
             ignore-semantic-pull-request
